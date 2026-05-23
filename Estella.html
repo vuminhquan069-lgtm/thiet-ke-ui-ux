@@ -1,0 +1,3229 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ESTELLA — Nhà Hương · Grasse</title>
+    <meta
+      name="description"
+      content="Estella — Nhà hương sáng lập tại Grasse từ 1924. Sáu mùi hương, pha theo từng mẻ nhỏ."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================
+   ESTELLA — Maison de Parfum
+   Dark Espresso — warm brown, not cold black
+   ============================================ */
+
+      :root {
+        --wine: #5a1a0e;
+        --wine-deep: #120805;
+        --wine-soft: #7a2e1c;
+        --cream: #1c1510;
+        --cream-warm: #231b14;
+        --cream-deep: #2e2419;
+        --gold: #c8a030;
+        --gold-soft: #d4b04e;
+        --ink: #ede5d8;
+        --line: rgba(237, 229, 216, 0.14);
+        --line-cream: rgba(237, 229, 216, 0.20);
+
+        --ff-display: "Italiana", "Cormorant Garamond", serif;
+        --ff-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+        --ff-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+
+        --pad-page-x: clamp(20px, 4vw, 72px);
+        --nav-h: 76px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--ff-serif);
+        font-size: 18px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .display {
+        font-family: var(--ff-display);
+        font-weight: 400;
+        letter-spacing: 0.005em;
+        line-height: 1.02;
+      }
+      .serif-italic {
+        font-family: var(--ff-serif);
+        font-style: italic;
+        font-weight: 400;
+      }
+      .sans-eyebrow {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+      .sans-meta {
+        font-family: var(--ff-sans);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .page {
+        flex: 1;
+        opacity: 0;
+        animation: pageIn 600ms ease-out forwards;
+      }
+      @keyframes pageIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: var(--nav-h);
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 0 var(--pad-page-x);
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+        transition:
+          background 400ms ease,
+          color 400ms ease,
+          border-color 400ms ease;
+      }
+      .nav--dark {
+        background: var(--wine-deep);
+        color: var(--ink);
+        border-bottom-color: var(--line-cream);
+      }
+      .nav__links {
+        display: flex;
+        gap: 36px;
+        align-items: center;
+      }
+      .nav__link {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding: 6px 0;
+        position: relative;
+        transition: opacity 200ms;
+        opacity: 0.78;
+      }
+      .nav__link:hover {
+        opacity: 1;
+      }
+      .nav__link--active {
+        opacity: 1;
+      }
+      .nav__link--active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .nav__logo {
+        font-family: var(--ff-display);
+        font-size: 28px;
+        letter-spacing: 0.38em;
+        padding-left: 0.38em;
+        cursor: pointer;
+      }
+      .nav__right {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav__icon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        font-weight: 500;
+        opacity: 0.78;
+        transition: opacity 200ms;
+      }
+      .nav__icon:hover {
+        opacity: 1;
+      }
+      .nav__cart-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--wine-deep);
+        font-size: 10px;
+        letter-spacing: 0;
+      }
+
+      .nav__mobile-toggle {
+        display: none;
+      }
+
+      @media (max-width: 820px) {
+        .nav {
+          grid-template-columns: auto 1fr auto;
+        }
+        .nav__links {
+          display: none;
+        }
+        .nav__mobile-toggle {
+          display: inline-flex;
+        }
+        .nav__right .nav__icon span.label {
+          display: none;
+        }
+        .nav__logo {
+          font-size: 22px;
+          padding-left: 0.2em;
+          letter-spacing: 0.3em;
+        }
+      }
+
+      .drawer {
+        position: fixed;
+        inset: var(--nav-h) 0 0 0;
+        background: var(--wine-deep);
+        color: var(--ink);
+        z-index: 40;
+        padding: 48px var(--pad-page-x);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        animation: drawerIn 320ms ease-out;
+      }
+      @keyframes drawerIn {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .drawer a {
+        font-family: var(--ff-display);
+        font-size: 36px;
+        letter-spacing: 0.04em;
+      }
+
+      .ph {
+        position: relative;
+        background: var(--cream-warm);
+        background-image: repeating-linear-gradient(
+          135deg,
+          rgba(237, 229, 216, 0.05) 0px,
+          rgba(237, 229, 216, 0.05) 1px,
+          transparent 1px,
+          transparent 9px
+        );
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        user-select: none;
+      }
+      .ph--dark {
+        background: var(--wine-deep);
+        color: var(--cream-deep);
+        background-image: repeating-linear-gradient(
+          135deg,
+          rgba(244, 235, 221, 0.05) 0px,
+          rgba(244, 235, 221, 0.05) 1px,
+          transparent 1px,
+          transparent 9px
+        );
+      }
+      .ph__label {
+        background: rgba(244, 235, 221, 0.86);
+        color: var(--wine);
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .ph--dark .ph__label {
+        background: rgba(31, 4, 8, 0.7);
+        color: var(--cream-deep);
+        border-color: var(--line-cream);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 28px;
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        border: 1px solid currentColor;
+        background: transparent;
+        color: var(--gold);
+        transition: all 240ms ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:hover {
+        background: var(--gold);
+        color: var(--wine-deep);
+      }
+      .btn--solid {
+        background: var(--gold);
+        color: var(--wine-deep);
+        border-color: var(--gold);
+      }
+      .btn--solid:hover {
+        background: var(--gold-soft);
+        border-color: var(--gold-soft);
+      }
+      .btn--gold {
+        background: var(--gold);
+        color: var(--wine-deep);
+        border-color: var(--gold);
+      }
+      .btn--gold:hover {
+        background: var(--gold-soft);
+        border-color: var(--gold-soft);
+      }
+      .btn--ghost-cream {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .btn--ghost-cream:hover {
+        background: var(--ink);
+        color: var(--wine-deep);
+      }
+      .btn--block {
+        width: 100%;
+      }
+
+      .link {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding-bottom: 4px;
+        border-bottom: 1px solid currentColor;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        cursor: pointer;
+        transition: opacity 200ms;
+      }
+      .link:hover {
+        opacity: 0.6;
+      }
+
+      .rule {
+        display: block;
+        width: 60px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .rule--center {
+        margin: 0 auto;
+      }
+      .rule--cream {
+        background: var(--ink);
+      }
+
+      /* ============================================
+   HOME
+   ============================================ */
+      .hero {
+        position: relative;
+        background: var(--wine-deep);
+        color: var(--ink);
+        min-height: calc(100vh - var(--nav-h));
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        overflow: hidden;
+      }
+      .hero__copy {
+        padding: clamp(40px, 8vh, 96px) clamp(28px, 6vw, 88px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero__eyebrow {
+        color: var(--gold);
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .hero__title {
+        font-size: clamp(56px, 8vw, 124px);
+        line-height: 0.96;
+      }
+      .hero__title em {
+        font-family: var(--ff-serif);
+        font-style: italic;
+        font-weight: 400;
+        color: var(--gold-soft);
+      }
+      .hero__lede {
+        font-size: 19px;
+        max-width: 460px;
+        color: rgba(244, 235, 221, 0.78);
+        line-height: 1.6;
+      }
+      .hero__actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .hero__visual {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero__visual .ph {
+        width: 100%;
+        height: 100%;
+        min-height: 520px;
+      }
+      .hero__seal {
+        position: absolute;
+        right: clamp(28px, 5vw, 64px);
+        bottom: clamp(28px, 5vh, 56px);
+        z-index: 3;
+        width: 120px;
+        height: 120px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--gold);
+        text-align: center;
+        background: rgba(31, 4, 8, 0.5);
+        backdrop-filter: blur(4px);
+      }
+      .hero__seal small {
+        font-family: var(--ff-sans);
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        display: block;
+      }
+      .hero__seal strong {
+        font-family: var(--ff-display);
+        font-size: 32px;
+        font-weight: 400;
+        display: block;
+        line-height: 1;
+        margin: 4px 0 2px;
+      }
+
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .hero__visual {
+          order: -1;
+          height: 60vh;
+          min-height: 360px;
+        }
+        .hero__visual .ph {
+          min-height: 0;
+        }
+        .hero__copy {
+          padding: 56px 24px 80px;
+        }
+        .hero__seal {
+          width: 88px;
+          height: 88px;
+          right: 20px;
+          bottom: -32px;
+          background: var(--wine-deep);
+        }
+        .hero__seal strong {
+          font-size: 22px;
+        }
+      }
+
+      .section {
+        padding: clamp(72px, 12vh, 140px) var(--pad-page-x);
+      }
+      .section--cream {
+        background: var(--cream);
+      }
+      .section--cream-warm {
+        background: var(--cream-warm);
+      }
+      .section--wine {
+        background: var(--wine-deep);
+        color: var(--ink);
+      }
+
+      .section__head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 56px;
+        flex-wrap: wrap;
+      }
+      .section__title {
+        font-size: clamp(36px, 5vw, 64px);
+        max-width: 14ch;
+      }
+      .section__eyebrow {
+        color: var(--gold);
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+
+      .featured {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      @media (max-width: 880px) {
+        .featured {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+      }
+
+      .card {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .card__media {
+        aspect-ratio: 3/4;
+        position: relative;
+        overflow: hidden;
+      }
+      .card__media .ph {
+        position: absolute;
+        inset: 0;
+      }
+      .card__media .ph,
+      .card__media .ph::after {
+        transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .card:hover .card__media .ph {
+        transform: scale(1.04);
+      }
+      .card__index {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        font-family: var(--ff-sans);
+        font-size: 10px;
+        letter-spacing: 0.28em;
+        color: var(--ink);
+        background: rgba(13, 4, 8, 0.7);
+        padding: 6px 10px;
+        z-index: 2;
+      }
+      .card__quick {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 320ms ease;
+        z-index: 2;
+      }
+      .card:hover .card__quick {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card__meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+      }
+      .card__name {
+        font-family: var(--ff-display);
+        font-size: 28px;
+        line-height: 1.05;
+      }
+      .card__notes {
+        font-style: italic;
+        color: rgba(237, 229, 216, 0.62);
+        font-size: 15px;
+      }
+      .card__price {
+        font-family: var(--ff-sans);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        font-weight: 500;
+      }
+
+      .story-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(40px, 6vw, 96px);
+        align-items: center;
+      }
+      .story-strip__visual {
+        aspect-ratio: 4/5;
+      }
+      .story-strip__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .story-strip__copy h2 {
+        font-size: clamp(36px, 4vw, 56px);
+      }
+      .story-strip__copy p {
+        font-size: 19px;
+        line-height: 1.65;
+        color: rgba(237, 229, 216, 0.74);
+        max-width: 46ch;
+      }
+      @media (max-width: 880px) {
+        .story-strip {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .notes-ribbon {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--line-cream);
+        border-top: 1px solid var(--line-cream);
+        border-bottom: 1px solid var(--line-cream);
+      }
+      .notes-ribbon__cell {
+        background: var(--wine-deep);
+        padding: 56px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .notes-ribbon__cell h4 {
+        font-family: var(--ff-display);
+        font-size: 36px;
+        font-weight: 400;
+        color: var(--gold);
+      }
+      .notes-ribbon__cell p {
+        color: rgba(244, 235, 221, 0.74);
+        font-size: 17px;
+      }
+      @media (max-width: 880px) {
+        .notes-ribbon {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .editorial-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+      .editorial-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        cursor: pointer;
+      }
+      .editorial-card .ph {
+        aspect-ratio: 4/3;
+      }
+      .editorial-card h4 {
+        font-family: var(--ff-display);
+        font-size: 26px;
+      }
+      .editorial-card .meta-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      @media (max-width: 880px) {
+        .editorial-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================
+   COLLECTION
+   ============================================ */
+      .collection-head {
+        padding: clamp(64px, 10vh, 120px) var(--pad-page-x)
+          clamp(40px, 6vh, 64px);
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+      }
+      .collection-head h1 {
+        font-size: clamp(56px, 8vw, 112px);
+        line-height: 0.96;
+        max-width: 12ch;
+        margin: 18px 0 22px;
+      }
+      .collection-head p {
+        font-size: 20px;
+        color: rgba(237, 229, 216, 0.72);
+        max-width: 56ch;
+        font-style: italic;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 20px var(--pad-page-x);
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+        position: sticky;
+        top: var(--nav-h);
+        z-index: 20;
+      }
+      .chip {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 500;
+        padding: 9px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        cursor: pointer;
+        color: var(--ink);
+        transition: all 200ms;
+        background: transparent;
+      }
+      .chip:hover {
+        border-color: var(--gold);
+      }
+      .chip--active {
+        background: var(--gold);
+        color: var(--wine-deep);
+        border-color: var(--gold);
+      }
+      .toolbar__spacer {
+        flex: 1;
+      }
+      .toolbar__sort {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 56px 40px;
+        padding: clamp(48px, 8vh, 88px) var(--pad-page-x) 120px;
+      }
+      @media (max-width: 1080px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+      }
+
+      /* ============================================
+   PRODUCT DETAIL
+   ============================================ */
+      .product {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        min-height: calc(100vh - var(--nav-h));
+      }
+      .product__gallery {
+        background: var(--wine-deep);
+        display: grid;
+        grid-template-rows: 1fr auto;
+        position: relative;
+      }
+      .product__hero {
+        position: relative;
+        min-height: 540px;
+      }
+      .product__hero .ph {
+        position: absolute;
+        inset: 0;
+      }
+      .product__thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line-cream);
+        border-top: 1px solid var(--line-cream);
+      }
+      .product__thumb {
+        aspect-ratio: 1;
+        cursor: pointer;
+        position: relative;
+      }
+      .product__thumb .ph {
+        position: absolute;
+        inset: 0;
+      }
+      .product__thumb--active::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--gold);
+        pointer-events: none;
+      }
+
+      .product__info {
+        padding: clamp(40px, 6vw, 88px);
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        align-self: start;
+      }
+      .product__breadcrumb {
+        color: rgba(237, 229, 216, 0.55);
+      }
+      .product__name {
+        font-size: clamp(48px, 5.5vw, 84px);
+        line-height: 0.98;
+      }
+      .product__name em {
+        font-family: var(--ff-serif);
+        font-style: italic;
+      }
+      .product__tag {
+        color: var(--gold);
+      }
+      .product__desc {
+        font-size: 19px;
+        line-height: 1.7;
+        color: rgba(237, 229, 216, 0.78);
+        max-width: 46ch;
+      }
+      .product__price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .product__price {
+        font-family: var(--ff-display);
+        font-size: 44px;
+      }
+      .product__price small {
+        font-family: var(--ff-sans);
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: rgba(237, 229, 216, 0.55);
+        text-transform: uppercase;
+      }
+
+      .size-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .size-row__opts {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .size-opt {
+        border: 1px solid var(--line);
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+        min-width: 110px;
+        background: transparent;
+        text-align: left;
+        transition: all 200ms;
+      }
+      .size-opt:hover {
+        border-color: var(--gold);
+      }
+      .size-opt--active {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: var(--wine-deep);
+      }
+      .size-opt strong {
+        font-family: var(--ff-display);
+        font-size: 22px;
+        font-weight: 400;
+      }
+      .size-opt span {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        opacity: 0.7;
+      }
+
+      .qty {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+      }
+      .qty button {
+        padding: 14px 18px;
+        font-size: 16px;
+      }
+      .qty span {
+        font-family: var(--ff-sans);
+        font-size: 14px;
+        min-width: 24px;
+        text-align: center;
+      }
+
+      .product__actions {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+        flex-wrap: wrap;
+      }
+      .product__actions .btn {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .product__meta-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 8px;
+      }
+      .product__meta-list dt {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(237, 229, 216, 0.55);
+      }
+      .product__meta-list dd {
+        font-size: 17px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        font-style: italic;
+      }
+      .product__meta-list dd:last-child {
+        border-bottom: none;
+      }
+
+      @media (max-width: 980px) {
+        .product {
+          grid-template-columns: 1fr;
+        }
+        .product__hero {
+          min-height: 60vh;
+        }
+      }
+
+      .pyramid {
+        padding: clamp(72px, 10vh, 120px) var(--pad-page-x);
+        background: var(--cream-warm);
+      }
+      .pyramid__layout {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: clamp(40px, 6vw, 96px);
+        align-items: center;
+      }
+      .pyramid__svg {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pyramid__list {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .pyramid__row {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 28px;
+        align-items: baseline;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .pyramid__row:last-child {
+        border-bottom: none;
+      }
+      .pyramid__row .layer {
+        color: var(--gold);
+      }
+      .pyramid__row h4 {
+        font-family: var(--ff-display);
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+      .pyramid__row p {
+        color: rgba(237, 229, 216, 0.7);
+        font-size: 17px;
+        font-style: italic;
+      }
+      @media (max-width: 880px) {
+        .pyramid__layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ============================================
+   STORY
+   ============================================ */
+      .story-hero {
+        background: var(--wine-deep);
+        color: var(--ink);
+        padding: clamp(80px, 14vh, 180px) var(--pad-page-x)
+          clamp(80px, 14vh, 180px);
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: clamp(40px, 6vw, 96px);
+        align-items: end;
+        min-height: 80vh;
+      }
+      .story-hero__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        max-width: 640px;
+      }
+      .story-hero__title {
+        font-size: clamp(64px, 9vw, 144px);
+        line-height: 0.92;
+      }
+      .story-hero__title em {
+        font-family: var(--ff-serif);
+        font-style: italic;
+        color: var(--gold-soft);
+      }
+      .story-hero__lede {
+        font-size: 22px;
+        line-height: 1.55;
+        color: rgba(244, 235, 221, 0.78);
+        font-style: italic;
+        max-width: 38ch;
+      }
+      .story-hero__visual {
+        aspect-ratio: 4/5;
+        min-height: 420px;
+      }
+      @media (max-width: 880px) {
+        .story-hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .story-hero__visual {
+          aspect-ratio: 3/4;
+          min-height: 320px;
+        }
+      }
+
+      .timeline {
+        padding: clamp(80px, 12vh, 140px) var(--pad-page-x);
+      }
+      .timeline__list {
+        display: flex;
+        flex-direction: column;
+      }
+      .timeline__row {
+        display: grid;
+        grid-template-columns: 200px 1fr 1.2fr;
+        gap: clamp(24px, 5vw, 80px);
+        padding: 56px 0;
+        border-top: 1px solid var(--line);
+        align-items: start;
+      }
+      .timeline__row:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .timeline__year {
+        font-family: var(--ff-display);
+        font-size: clamp(36px, 5vw, 64px);
+        color: var(--gold);
+      }
+      .timeline__title {
+        font-family: var(--ff-display);
+        font-size: clamp(28px, 3.5vw, 44px);
+        line-height: 1.1;
+      }
+      .timeline__body {
+        font-size: 18px;
+        color: rgba(237, 229, 216, 0.72);
+        line-height: 1.65;
+      }
+      @media (max-width: 880px) {
+        .timeline__row {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 40px 0;
+        }
+      }
+
+      .quote-band {
+        background: var(--wine-deep);
+        color: var(--ink);
+        padding: clamp(80px, 14vh, 160px) var(--pad-page-x);
+        text-align: center;
+      }
+      .quote-band blockquote {
+        font-family: var(--ff-display);
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.15;
+        max-width: 22ch;
+        margin: 0 auto 32px;
+      }
+      .quote-band cite {
+        font-style: normal;
+      }
+
+      /* ============================================
+   CART
+   ============================================ */
+      .cart {
+        display: grid;
+        grid-template-columns: 1.4fr 0.9fr;
+        gap: clamp(40px, 5vw, 80px);
+        padding: clamp(56px, 8vh, 96px) var(--pad-page-x) 120px;
+        min-height: calc(100vh - var(--nav-h));
+        align-items: start;
+      }
+      .cart h1 {
+        font-size: clamp(48px, 6vw, 88px);
+        margin-bottom: 36px;
+      }
+      .cart h1 small {
+        display: block;
+        font-family: var(--ff-sans);
+        font-size: 12px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+
+      .cart-row {
+        display: grid;
+        grid-template-columns: 140px 1fr auto;
+        gap: 28px;
+        align-items: center;
+        padding: 28px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-row__media {
+        aspect-ratio: 3/4;
+      }
+      .cart-row__info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cart-row__info h4 {
+        font-family: var(--ff-display);
+        font-size: 28px;
+      }
+      .cart-row__info .meta {
+        color: rgba(237, 229, 216, 0.6);
+        font-style: italic;
+        font-size: 15px;
+      }
+      .cart-row__info .controls {
+        display: inline-flex;
+        gap: 14px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .cart-row__price {
+        font-family: var(--ff-display);
+        font-size: 24px;
+        text-align: right;
+      }
+      .cart-row__remove {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--ff-sans);
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+      .cart-row__remove:hover {
+        opacity: 1;
+        color: var(--wine-soft);
+      }
+
+      .summary {
+        position: sticky;
+        top: calc(var(--nav-h) + 32px);
+        background: var(--cream-warm);
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .summary h3 {
+        font-family: var(--ff-display);
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+      .summary__row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 17px;
+      }
+      .summary__row--total {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 18px;
+        font-family: var(--ff-display);
+        font-size: 28px;
+      }
+      .summary__perks {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .summary__perk {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(237, 229, 216, 0.7);
+      }
+      .summary__perk svg {
+        flex: none;
+      }
+
+      .cart-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 120px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      .cart-empty h2 {
+        font-family: var(--ff-display);
+        font-size: 56px;
+      }
+      .cart-empty p {
+        font-size: 19px;
+        color: rgba(237, 229, 216, 0.7);
+        font-style: italic;
+        max-width: 36ch;
+      }
+
+      @media (max-width: 980px) {
+        .cart {
+          grid-template-columns: 1fr;
+        }
+        .summary {
+          position: static;
+        }
+        .cart-row {
+          grid-template-columns: 100px 1fr;
+        }
+        .cart-row__price {
+          grid-column: 2;
+          text-align: left;
+        }
+      }
+
+      /* ============================================
+   FOOTER
+   ============================================ */
+      .footer {
+        background: var(--wine-deep);
+        color: var(--ink);
+        padding: clamp(72px, 10vh, 120px) var(--pad-page-x) 36px;
+      }
+      .footer__top {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding-bottom: 64px;
+        border-bottom: 1px solid var(--line-cream);
+      }
+      .footer__brand .logo {
+        font-family: var(--ff-display);
+        font-size: 36px;
+        letter-spacing: 0.32em;
+        display: block;
+        margin-bottom: 18px;
+      }
+      .footer__brand p {
+        color: rgba(244, 235, 221, 0.7);
+        max-width: 36ch;
+        font-style: italic;
+      }
+      .footer__col h5 {
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        color: var(--gold);
+      }
+      .footer__col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer__col a {
+        font-size: 16px;
+        opacity: 0.85;
+      }
+      .footer__col a:hover {
+        opacity: 1;
+        color: var(--gold-soft);
+      }
+      .newsletter {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .newsletter__form {
+        display: flex;
+        border: 1px solid var(--line-cream);
+      }
+      .newsletter__form input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--ink);
+        font-family: var(--ff-serif);
+        font-size: 15px;
+        padding: 14px 16px;
+        outline: none;
+        font-style: italic;
+      }
+      .newsletter__form input::placeholder {
+        color: rgba(237, 229, 216, 0.55);
+      }
+      .newsletter__form button {
+        padding: 0 22px;
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border-left: 1px solid var(--line-cream);
+      }
+      .newsletter__form button:hover {
+        background: var(--gold);
+        color: var(--wine-deep);
+      }
+
+      .footer__bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-top: 32px;
+        gap: 16px;
+        font-family: var(--ff-sans);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(244, 235, 221, 0.6);
+      }
+      .footer__bottom nav {
+        display: flex;
+        gap: 24px;
+      }
+
+      @media (max-width: 880px) {
+        .footer__top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer__brand {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .center-rule {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+        margin-bottom: 48px;
+      }
+      .center-rule h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(36px, 4.5vw, 56px);
+      }
+      .center-rule p {
+        font-style: italic;
+        color: rgba(237, 229, 216, 0.7);
+        font-size: 19px;
+        max-width: 50ch;
+      }
+      .section--wine .center-rule p {
+        color: rgba(244, 235, 221, 0.7);
+      }
+
+      .fade-in {
+        animation: fadeIn 800ms ease-out both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .story-strip__visual .ph,
+      .story-hero__visual .ph {
+        height: 100%;
+        min-height: inherit;
+      }
+      .cart-row__media .ph {
+        height: 100%;
+      }
+    </style>
+
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      window.VND_RATE = 28000;
+      window.formatVND = function (eur) {
+        if (eur == null || isNaN(eur)) return "";
+        const vnd = Math.round((eur * window.VND_RATE) / 100000) * 100000;
+        return vnd.toLocaleString("vi-VN") + " ₫";
+      };
+
+      window.ESTELLA_DATA = {
+        collections: [
+          { id: "all", label: "Tất cả" },
+          { id: "signature", label: "Trứ danh" },
+          { id: "noir", label: "Đêm Đen" },
+          { id: "florale", label: "Hoa cỏ" },
+          { id: "boisée", label: "Gỗ trầm" },
+        ],
+        products: [
+          {
+            id: "rouge-velours",
+            name: "Rouge Velours",
+            tagline: "Cái ôm của đêm",
+            family: "noir",
+            family_label: "Đêm Đen",
+            notes_short: "Hoa hồng đen · Oud · Hổ phách",
+            price: 285,
+            desc: "Hoa hồng tháng Năm gặp oud lúc nửa đêm — không phải va chạm, mà là tan vào nhau. Hổ phách xám giữ dấu vết đó trên da, rất lâu sau khi đêm đã qua.",
+            year: "2022",
+            concentration: "Tinh chất nước hoa",
+            perfumer: "Camille Aubert",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 165 },
+              { ml: 50, price: 285 },
+              { ml: 100, price: 445 },
+            ],
+            pyramid: {
+              top: {
+                name: "Tiêu hồng · Cam bergamot",
+                desc: "Một cái cắn nhẹ, một lời hứa.",
+              },
+              heart: {
+                name: "Hồng tháng Năm · Diên vĩ Florentin",
+                desc: "Trái tim mở ra, chậm rãi, đầy đặn.",
+              },
+              base: {
+                name: "Oud · Hổ phách xám · Xạ trắng",
+                desc: "Dấu vết trên da, rất lâu sau đó.",
+              },
+            },
+          },
+          {
+            id: "minuit-d-or",
+            name: "Minuit d'Or",
+            tagline: "Giờ vàng nửa đêm",
+            family: "signature",
+            family_label: "Trứ danh",
+            notes_short: "Nhụy nghệ tây · Da thuộc · Vani",
+            price: 320,
+            desc: "Nghệ tây đổ màu vào da lộn, chậm và không xin phép. Vani Madagascar dịu lại mọi thứ — không ngọt, chỉ ấm. Mùi của một đêm không kết thúc trong căn phòng dán lụa.",
+            year: "2021",
+            concentration: "Eau de Parfum",
+            perfumer: "Henri Lambert",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 195 },
+              { ml: 50, price: 320 },
+              { ml: 100, price: 490 },
+            ],
+            pyramid: {
+              top: {
+                name: "Nhụy nghệ tây · Bạch đậu khấu đen",
+                desc: "Gia vị êm như ánh nến.",
+              },
+              heart: {
+                name: "Da lộn · Thuốc lá vàng",
+                desc: "Hơi ấm chậm rãi an cư.",
+              },
+              base: {
+                name: "Vani Madagascar · Cánh kiến · Hoắc hương",
+                desc: "Đường, khói, và sự im lặng.",
+              },
+            },
+          },
+          {
+            id: "fleur-de-nuit",
+            name: "Fleur de Nuit",
+            tagline: "Khu vườn dưới trăng",
+            family: "florale",
+            family_label: "Hoa cỏ",
+            notes_short: "Dạ hương · Lài · Đàn hương",
+            price: 265,
+            desc: "Dạ hương chỉ nở sau khi mặt trời khuất. Lài sambac và ngọc lan tây theo sau — trắng, tinh, không xin phép. Đàn hương giữ tất cả trên da, bền hơn cả buổi tối.",
+            year: "2020",
+            concentration: "Eau de Parfum",
+            perfumer: "Sophie Marais",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 155 },
+              { ml: 50, price: 265 },
+              { ml: 100, price: 415 },
+            ],
+            pyramid: {
+              top: {
+                name: "Cam bergamot · Hoa cam néroli",
+                desc: "Hơi thở đầu xanh, gần như đắng.",
+              },
+              heart: {
+                name: "Dạ hương · Lài sambac · Ngọc lan tây",
+                desc: "Trái tim bung nở, trắng và sáng.",
+              },
+              base: {
+                name: "Đàn hương · Xạ · Bách hương",
+                desc: "Một làn da, một ký ức.",
+              },
+            },
+          },
+          {
+            id: "ambre-fauve",
+            name: "Ambre Fauve",
+            tagline: "Một ngọn lửa dịu",
+            family: "boisée",
+            family_label: "Gỗ trầm",
+            notes_short: "Hổ phách · Cỏ hương · Trầm",
+            price: 295,
+            desc: "Nhựa hổ phách dệt vào trầm hương Oman và cỏ hương Haiti. Không phải mùi của rừng — mà mùi của đêm trong rừng, khi lửa đã xuống còn than chưa tắt.",
+            year: "2023",
+            concentration: "Tinh chất nước hoa",
+            perfumer: "Camille Aubert",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 175 },
+              { ml: 50, price: 295 },
+              { ml: 100, price: 460 },
+            ],
+            pyramid: {
+              top: {
+                name: "Trầm hương Oman · Bạch đậu khấu",
+                desc: "Hơi khói thiêng thoảng qua.",
+              },
+              heart: {
+                name: "Bách hương · Cỏ hương Haiti",
+                desc: "Gỗ trầm hoang, rễ ăn sâu.",
+              },
+              base: {
+                name: "Hổ phách · Labdanum · Xạ động vật",
+                desc: "Sự êm ái của tấm áo cũ.",
+              },
+            },
+          },
+          {
+            id: "soir-de-grasse",
+            name: "Soir de Grasse",
+            tagline: "Hơi thở những ngọn đồi",
+            family: "signature",
+            family_label: "Trứ danh",
+            notes_short: "Hoa keo · Sung · Diên vĩ",
+            price: 245,
+            desc: "Tháng Tư ở Grasse mang mùi sung xanh và hoa keo trước khi nắng lên hết. Diên vĩ ở lại sau cùng — phấn, nhẹ, như bóng của buổi chiều chưa kịp thành tối.",
+            year: "2019",
+            concentration: "Eau de Parfum",
+            perfumer: "Henri Lambert",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 145 },
+              { ml: 50, price: 245 },
+              { ml: 100, price: 385 },
+            ],
+            pyramid: {
+              top: {
+                name: "Sung xanh · Cam bergamot · Aldehyde",
+                desc: "Tươi, gần như đắng — chưa kịp làm quen.",
+              },
+              heart: {
+                name: "Hoa keo · Diên vĩ · Tím",
+                desc: "Phấn, sáng, dịu một nỗi buồn.",
+              },
+              base: {
+                name: "Xạ trắng · Gỗ trôi",
+                desc: "Vị mặn của một ký ức rực nắng.",
+              },
+            },
+          },
+          {
+            id: "obsidienne",
+            name: "Obsidienne",
+            tagline: "Đá đen huyền",
+            family: "noir",
+            family_label: "Đêm Đen",
+            notes_short: "Cà phê · Da thuộc · Hoắc hương",
+            price: 335,
+            desc: "Cà phê đen không thêm đường. Da thuộc không thêm lý do. Hoắc hương đọng lại đến tận sáng. Cho người không sợ chiếm cả căn phòng.",
+            year: "2024",
+            concentration: "Tinh chất nước hoa",
+            perfumer: "Camille Aubert",
+            origin: "Grasse, Pháp",
+            sizes: [
+              { ml: 30, price: 205 },
+              { ml: 50, price: 335 },
+              { ml: 100, price: 510 },
+            ],
+            pyramid: {
+              top: {
+                name: "Cà phê đen · Tiêu đen · Bạch đậu khấu",
+                desc: "Một vị đắng sống động, rồi tĩnh lặng.",
+              },
+              heart: {
+                name: "Da thuộc đen · Rượu rum · Thuốc lá",
+                desc: "Da thuộc và rượu rum trong bóng tối — nặng, không xin phép.",
+              },
+              base: {
+                name: "Hoắc hương · Cỏ hương cháy · Vani đen",
+                desc: "Một dấu vết bền, gần như địa chất.",
+              },
+            },
+          },
+        ],
+
+        story_timeline: [
+          {
+            year: "1921",
+            title: "Người đàn ông đếm giờ",
+            body: "Henri Voss không phải nghệ nhân hương. Ông là dược sĩ — người quen với mùi của sự chính xác. Nhưng một buổi sáng năm 1921, đứng trên ban công nhìn xuống thung lũng hoa lài Grasse chưa kịp đón nắng, ông nhận ra điều kỳ lạ: mỗi giờ trong ngày có một mùi riêng. Không phải mùi hoa, mùi đất — mà mùi của chính cái giờ đó. Ông mở sổ tay và viết: \"Có những giờ không ai ghi lại. Chỉ mũi ta biết.\"",
+          },
+          {
+            year: "1938",
+            title: "Mười bảy tờ giấy trong ngăn kéo",
+            body: "Sau mười bảy năm, Henri có mười bảy tờ giấy nhàu — mỗi tờ mô tả một giờ trong ngày và mùi ông muốn pha để giữ lại nó. Chỉ sáu tờ được hoàn thành thành hương. Ông không vội. Ông nói với học trò duy nhất của mình: \"Tôi thà pha sai mười lần còn hơn đóng chai một thứ chưa đủ thật.\" Sáu mùi hương đầu tiên ra đời. Không quảng cáo. Chỉ truyền miệng.",
+          },
+          {
+            year: "1969",
+            title: "Di sản trong ngăn kéo",
+            body: "Henri mất năm 1969. Con gái ông — Estella — là kiến trúc sư, chưa bao giờ nghĩ mình sẽ kế thừa một nhà hương. Nhưng khi dọn xưởng, cô tìm thấy ngăn kéo cũ. Bên trong: mười một tờ giấy còn lại, mỗi tờ một giờ chưa được pha. Cô đặt chúng lên bàn, nhìn thật lâu, rồi quyết định không pha thêm bất kỳ tờ nào — mà chỉ giữ nguyên sáu mùi cha để lại, pha đúng như ông đã làm, từng mẻ nhỏ, bằng tay.",
+          },
+          {
+            year: "Hôm nay",
+            title: "Sáu giờ. Sáu mùi.",
+            body: "Cùng một khoảnh sân lát đá xám. Cùng những chiếc chai cổ không đổi dáng. Sáu mùi hương — không thêm, không bớt — vì đó là tất cả những gì Henri Voss tin là đủ thật để đóng chai. Mỗi mẻ được đánh số tay. Nếu nguyên liệu trong năm đó không đủ tốt, mẻ đó không tồn tại. Nhà hương không bán nước hoa. Nhà hương giữ lại những giờ.",
+          },
+        ],
+      };
+    </script>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef, useMemo } = React;
+
+      const IMAGES = {
+        hero: "https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=1400&q=85&auto=format&fit=crop",
+        products: {
+          "rouge-velours": "yves-saint-laurent-rouge-velours-edp3.webp",
+          "minuit-d-or": "images%20(1).jpg",
+          "fleur-de-nuit": "o.oSByiBAUPm4.jpg",
+          "ambre-fauve": "l-ambre-des-fauves_10590518.jpg",
+          "soir-de-grasse":
+            "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=800&q=85&auto=format&fit=crop",
+          obsidienne:
+            "https://images.unsplash.com/photo-1772191399367-91ed8d95664b?w=800&q=85&auto=format&fit=crop",
+        },
+        thumbs: [
+          "https://images.unsplash.com/photo-1598634222670-87c5f558119c?w=300&q=80&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1709661878949-204870c2e169?w=300&q=80&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1618994492420-b4f4d6b4890c?w=300&q=80&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1615634260830-85d92cd1b769?w=300&q=80&auto=format&fit=crop",
+        ],
+        workshop:
+          "https://images.unsplash.com/photo-1709661878949-204870c2e169?w=900&q=85&auto=format&fit=crop",
+        editorial: [
+          "https://images.unsplash.com/photo-1617793463112-7c7908f1c25a?w=700&q=85&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1686043626878-9e391a70632d?w=700&q=85&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1771099077435-6dbcac9fd65e?w=700&q=85&auto=format&fit=crop",
+        ],
+        portrait:
+          "https://images.unsplash.com/photo-1722370024187-278e990172f9?w=900&q=85&auto=format&fit=crop",
+        workshopShelves:
+          "https://images.unsplash.com/photo-1535683577427-740aaac4ec25?w=900&q=85&auto=format&fit=crop",
+      };
+
+      function IconSearch(props) {
+        return (
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            {...props}
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+          </svg>
+        );
+      }
+      function IconBag(props) {
+        return (
+          <svg
+            width="14"
+            height="16"
+            viewBox="0 0 24 26"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            {...props}
+          >
+            <path d="M4 8h16l-1.4 16.4a1 1 0 0 1-1 .9H6.4a1 1 0 0 1-1-.9L4 8z" />
+            <path d="M9 8V5.5a3 3 0 0 1 6 0V8" strokeLinecap="round" />
+          </svg>
+        );
+      }
+      function IconArrow({ size = 14, ...props }) {
+        return (
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            {...props}
+          >
+            <path
+              d="M4 12h16M14 6l6 6-6 6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        );
+      }
+      function IconMenu(props) {
+        return (
+          <svg
+            width="18"
+            height="14"
+            viewBox="0 0 24 18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            {...props}
+          >
+            <path d="M2 3h20M2 9h20M2 15h20" strokeLinecap="round" />
+          </svg>
+        );
+      }
+      function IconClose(props) {
+        return (
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            {...props}
+          >
+            <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
+          </svg>
+        );
+      }
+      function IconLeaf(props) {
+        return (
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            {...props}
+          >
+            <path
+              d="M3 21c0-8 4-15 18-18-2 14-9 18-15 18M6 18c4-3 7-6 9-10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        );
+      }
+      function IconBox(props) {
+        return (
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            {...props}
+          >
+            <path d="M3 7l9-4 9 4v10l-9 4-9-4V7z" />
+            <path d="M3 7l9 4 9-4M12 11v10" />
+          </svg>
+        );
+      }
+      function IconRibbon(props) {
+        return (
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            {...props}
+          >
+            <path d="M7 3h10v11l-5-3-5 3V3z" strokeLinejoin="round" />
+          </svg>
+        );
+      }
+
+      function Placeholder({ label, dark, style, children, ratio, src }) {
+        const base = "ph" + (dark ? " ph--dark" : "");
+        const containerStyle = {
+          ...(ratio ? { aspectRatio: ratio } : null),
+          ...style,
+        };
+        if (src) {
+          return (
+            <div className={base} style={containerStyle}>
+              <img
+                src={src}
+                alt={label || ""}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: "block",
+                }}
+              />
+              {children}
+            </div>
+          );
+        }
+        return (
+          <div className={base} style={containerStyle}>
+            {label ? <span className="ph__label">{label}</span> : null}
+            {children}
+          </div>
+        );
+      }
+
+      function Nav({ route, onRoute, cartCount, dark }) {
+        const [open, setOpen] = useState(false);
+        const links = [
+          { id: "home", label: "Trang chủ" },
+          { id: "collection", label: "Bộ sưu tập" },
+          { id: "story", label: "Câu chuyện" },
+        ];
+
+        const go = (r) => {
+          onRoute(r);
+          setOpen(false);
+        };
+
+        return (
+          <>
+            <nav className={"nav" + (dark ? " nav--dark" : "")}>
+              <div className="nav__links">
+                {links.map((l) => (
+                  <button
+                    key={l.id}
+                    className={
+                      "nav__link" +
+                      (route === l.id ||
+                      (l.id === "collection" && route === "product")
+                        ? " nav__link--active"
+                        : "")
+                    }
+                    onClick={() => go(l.id)}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                className="nav__mobile-toggle nav__icon"
+                onClick={() => setOpen((o) => !o)}
+              >
+                {open ? <IconClose /> : <IconMenu />}
+              </button>
+              <div
+                className="nav__logo"
+                onClick={() => go("home")}
+                role="button"
+                aria-label="Estella, trang chủ"
+              >
+                ESTELLA
+              </div>
+              <div className="nav__right">
+                <button className="nav__icon">
+                  <IconSearch />
+                  <span className="label">Tìm kiếm</span>
+                </button>
+                <button className="nav__icon" onClick={() => go("cart")}>
+                  <IconBag />
+                  <span className="label">Giỏ hàng</span>
+                  {cartCount > 0 ? (
+                    <span className="nav__cart-count">{cartCount}</span>
+                  ) : null}
+                </button>
+              </div>
+            </nav>
+            {open ? (
+              <div className="drawer">
+                {links.map((l) => (
+                  <a key={l.id} onClick={() => go(l.id)}>
+                    {l.label}
+                  </a>
+                ))}
+                <a
+                  onClick={() => go("cart")}
+                  style={{
+                    marginTop: 24,
+                    fontFamily: "var(--ff-sans)",
+                    fontSize: 13,
+                    letterSpacing: "0.28em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Giỏ hàng ({cartCount})
+                </a>
+              </div>
+            ) : null}
+          </>
+        );
+      }
+
+      function Footer({ onRoute }) {
+        return (
+          <footer className="footer">
+            <div className="footer__top">
+              <div className="footer__brand">
+                <span className="logo">ESTELLA</span>
+                <p>« Một mùi hương là một giờ ta mang theo bên mình. »</p>
+                <p
+                  style={{
+                    marginTop: 18,
+                    fontStyle: "normal",
+                    fontFamily: "var(--ff-sans)",
+                    fontSize: 11,
+                    letterSpacing: "0.24em",
+                    textTransform: "uppercase",
+                    color: "var(--gold)",
+                  }}
+                >
+                  Nhà hương sáng lập tại Grasse, 1921
+                </p>
+              </div>
+              <div className="footer__col">
+                <h5>Mua sắm</h5>
+                <ul>
+                  <li>
+                    <a onClick={() => onRoute("collection")}>
+                      Toàn bộ sản phẩm
+                    </a>
+                  </li>
+                  <li>
+                    <a>Phiên bản Đêm Đen</a>
+                  </li>
+                  <li>
+                    <a>Bộ sưu tập Hoa cỏ</a>
+                  </li>
+                  <li>
+                    <a>Hộp khám phá</a>
+                  </li>
+                  <li>
+                    <a>Thẻ quà tặng</a>
+                  </li>
+                </ul>
+              </div>
+              <div className="footer__col">
+                <h5>Nhà hương</h5>
+                <ul>
+                  <li>
+                    <a onClick={() => onRoute("story")}>Câu chuyện</a>
+                  </li>
+                  <li>
+                    <a>Nghệ nhân hương</a>
+                  </li>
+                  <li>
+                    <a>Xưởng Grasse</a>
+                  </li>
+                  <li>
+                    <a>Cam kết</a>
+                  </li>
+                  <li>
+                    <a>Báo chí</a>
+                  </li>
+                </ul>
+              </div>
+              <div className="footer__col newsletter">
+                <h5>Thư từ Grasse</h5>
+                <p
+                  style={{
+                    color: "rgba(244,235,221,0.7)",
+                    fontSize: 15,
+                    fontStyle: "italic",
+                    marginBottom: 4,
+                  }}
+                >
+                  Bốn lần mỗi năm. Không quảng cáo, không gì thêm.
+                </p>
+                <form
+                  className="newsletter__form"
+                  onSubmit={(e) => e.preventDefault()}
+                >
+                  <input type="email" placeholder="địa chỉ của bạn" />
+                  <button type="submit">Đăng ký</button>
+                </form>
+              </div>
+            </div>
+            <div className="footer__bottom">
+              <span>© 2026 Estella · Grasse, Pháp</span>
+              <nav>
+                <a>Pháp lý</a>
+                <a>Bảo mật</a>
+                <a>VI · EN · FR</a>
+              </nav>
+            </div>
+          </footer>
+        );
+      }
+
+      function ProductCard({ product, index, onOpen, onQuickAdd }) {
+        const idx = String(index + 1).padStart(2, "0");
+        return (
+          <article className="card" onClick={() => onOpen(product.id)}>
+            <div className="card__media">
+              <span className="card__index">N° {idx}</span>
+              <Placeholder
+                dark
+                label={`bottle · ${product.id}`}
+                src={IMAGES.products[product.id]}
+              />
+              <div className="card__quick">
+                <button
+                  className="btn btn--ghost-cream btn--block"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onQuickAdd(product);
+                  }}
+                  style={{ padding: "12px 18px" }}
+                >
+                  Thêm vào giỏ — {formatVND(product.price)}
+                </button>
+              </div>
+            </div>
+            <div className="card__meta">
+              <div>
+                <h3 className="card__name">{product.name}</h3>
+                <p className="card__notes">{product.notes_short}</p>
+              </div>
+              <span className="card__price">{formatVND(product.price)}</span>
+            </div>
+            <span
+              className="sans-meta"
+              style={{ color: "var(--gold)", opacity: 0.85 }}
+            >
+              {product.family_label} · {product.concentration}
+            </span>
+          </article>
+        );
+      }
+
+      function PyramidSVG({ active = "top" }) {
+        const cols = {
+          top: active === "top" ? "var(--gold)" : "rgba(237,229,216,0.18)",
+          heart: active === "heart" ? "var(--gold)" : "rgba(237,229,216,0.18)",
+          base: active === "base" ? "var(--gold)" : "rgba(237,229,216,0.18)",
+        };
+        return (
+          <svg className="pyramid__svg" viewBox="0 0 400 360" fill="none">
+            <polygon
+              points="200,30 370,320 30,320"
+              stroke="rgba(237,229,216,0.35)"
+              strokeWidth="1"
+            />
+            <line
+              x1="115"
+              y1="220"
+              x2="285"
+              y2="220"
+              stroke="rgba(237,229,216,0.22)"
+              strokeWidth="1"
+              strokeDasharray="2 4"
+            />
+            <line
+              x1="155"
+              y1="135"
+              x2="245"
+              y2="135"
+              stroke="rgba(237,229,216,0.22)"
+              strokeWidth="1"
+              strokeDasharray="2 4"
+            />
+            <polygon
+              points="200,55 240,130 160,130"
+              fill={cols.top}
+              opacity="0.85"
+            />
+            <polygon
+              points="160,140 240,140 275,215 125,215"
+              fill={cols.heart}
+              opacity="0.7"
+            />
+            <polygon
+              points="125,225 275,225 350,310 50,310"
+              fill={cols.base}
+              opacity="0.55"
+            />
+            <text
+              x="200"
+              y="22"
+              textAnchor="middle"
+              fontSize="11"
+              letterSpacing="3"
+              fill="rgba(237,229,216,0.45)"
+              fontFamily="ui-monospace,Menlo,monospace"
+            >
+              THÁP HƯƠNG
+            </text>
+          </svg>
+        );
+      }
+
+      function HomePage({ onRoute, onProduct, onAdd, products }) {
+        const featured = products.slice(0, 3);
+        const journal = [
+          {
+            tag: "Xưởng",
+            title: "Đêm nào đó trong xưởng, một chai hương bắt đầu",
+            meta: "8 phút",
+          },
+          {
+            tag: "Nguyên liệu",
+            title: "Oud — từ vết thương của cây đến hơi thở trên da",
+            meta: "12 phút",
+          },
+          {
+            tag: "Nghi thức",
+            title: "Tại sao đêm mới là lúc nên mang hương",
+            meta: "5 phút",
+          },
+        ];
+
+        return (
+          <div className="page" data-screen-label="Trang chủ">
+            <section className="hero">
+              <div className="hero__copy">
+                <span className="hero__eyebrow sans-eyebrow">
+                  <span
+                    className="rule"
+                    style={{ background: "var(--gold)" }}
+                  ></span>
+                  Maison de Parfum · Grasse · Depuis 1921
+                </span>
+                <h1 className="hero__title display">
+                  Mùi hương,
+                  <br />
+                  như một <em>cái ôm</em>
+                  <br />
+                  giữ trong bóng tối.
+                </h1>
+                <p className="hero__lede">
+                  Sáu mùi hương, pha bằng tay tại xưởng nhỏ ở Grasse — dành cho
+                  những giờ mà sự im lặng nặng hơn lời nói.
+                </p>
+                <div className="hero__actions">
+                  <button
+                    className="btn btn--gold"
+                    onClick={() => onRoute("collection")}
+                  >
+                    Khám phá bộ sưu tập <IconArrow />
+                  </button>
+                  <button
+                    className="btn btn--ghost-cream"
+                    onClick={() => onRoute("story")}
+                  >
+                    Di sản nhà hương
+                  </button>
+                </div>
+              </div>
+              <div className="hero__visual">
+                <Placeholder
+                  dark
+                  label="hero · chai trên nhung, low key"
+                  src={IMAGES.hero}
+                />
+                <div className="hero__seal">
+                  <small>Từ năm</small>
+                  <strong>1921</strong>
+                  <small>Grasse</small>
+                </div>
+              </div>
+            </section>
+
+            <section className="section section--cream">
+              <header className="section__head">
+                <div>
+                  <span className="section__eyebrow sans-eyebrow">
+                    — Tuyển chọn của nhà hương
+                  </span>
+                  <h2 className="section__title display">
+                    Ba mùi hương
+                    <br />
+                    cho <em className="serif-italic">mùa này.</em>
+                  </h2>
+                </div>
+                <button className="link" onClick={() => onRoute("collection")}>
+                  Toàn bộ bộ sưu tập <IconArrow />
+                </button>
+              </header>
+              <div className="featured">
+                {featured.map((p, i) => (
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    index={i}
+                    onOpen={onProduct}
+                    onQuickAdd={onAdd}
+                  />
+                ))}
+              </div>
+            </section>
+
+            <section className="section section--cream-warm">
+              <div className="story-strip">
+                <div className="story-strip__visual">
+                  <Placeholder
+                    label="xưởng · bàn tay đo tinh dầu"
+                    src={IMAGES.workshop}
+                  />
+                </div>
+                <div className="story-strip__copy">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    — Nhà hương
+                  </span>
+                  <h2 className="display">
+                    Một trăm năm
+                    <br />
+                    của những{" "}
+                    <em className="serif-italic">cử chỉ chính xác.</em>
+                  </h2>
+                  <p>
+                    Tại Grasse, trong một xưởng vỏn vẹn năm mươi mét vuông, hai
+                    nghệ nhân pha từng mẻ theo tay. Không chiến dịch, không mốc
+                    giao hàng — chỉ một điều duy nhất: không bao giờ tạo ra thứ
+                    mình không tự nguyện mang.
+                  </p>
+                  <button className="link" onClick={() => onRoute("story")}>
+                    Đọc câu chuyện <IconArrow />
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section className="section--wine" style={{ padding: 0 }}>
+              <div
+                style={{
+                  padding: "clamp(72px,10vh,120px) var(--pad-page-x) 0",
+                }}
+              >
+                <div className="center-rule">
+                  <span className="rule rule--cream"></span>
+                  <h2 className="display">Ba tầng. Một chữ ký.</h2>
+                  <p>
+                    Mỗi mùi hương Estella được dựng theo ba lớp — một đỉnh
+                    thoáng qua, một trái tim ở lại, một nền giữ chặt.
+                  </p>
+                </div>
+              </div>
+              <div className="notes-ribbon" style={{ marginTop: 48 }}>
+                <div className="notes-ribbon__cell">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "rgba(244,235,221,0.5)" }}
+                  >
+                    I · Hương đầu
+                  </span>
+                  <h4>Tia chớp</h4>
+                  <p>
+                    Bergamot, tiêu hồng, néroli, nhụy nghệ tây. Vài giây đầu —
+                    sống động, gần như ngạo nghễ.
+                  </p>
+                </div>
+                <div className="notes-ribbon__cell">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "rgba(244,235,221,0.5)" }}
+                  >
+                    II · Hương giữa
+                  </span>
+                  <h4>Lời thú nhận</h4>
+                  <p>
+                    Hồng tháng Năm, lài sambac, diên vĩ Florentin, dạ hương.
+                    Khoảnh khắc mùi hương tự thổ lộ.
+                  </p>
+                </div>
+                <div className="notes-ribbon__cell">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "rgba(244,235,221,0.5)" }}
+                  >
+                    III · Hương cuối
+                  </span>
+                  <h4>Dấu ấn</h4>
+                  <p>
+                    Oud, hổ phách xám, da lộn, vani đen, hoắc hương. Một vệt
+                    trên da, rất lâu sau đó.
+                  </p>
+                </div>
+              </div>
+              <div
+                style={{
+                  padding:
+                    "clamp(64px,9vh,96px) var(--pad-page-x) clamp(72px,10vh,120px)",
+                }}
+              ></div>
+            </section>
+
+            <section className="section section--cream">
+              <header className="section__head">
+                <div>
+                  <span className="section__eyebrow sans-eyebrow">
+                    — Nhật ký
+                  </span>
+                  <h2 className="section__title display">
+                    Chép tay <em className="serif-italic">từ xưởng.</em>
+                  </h2>
+                </div>
+                <button className="link">
+                  Toàn bộ nhật ký <IconArrow />
+                </button>
+              </header>
+              <div className="editorial-row">
+                {journal.map((j, i) => (
+                  <article key={i} className="editorial-card">
+                    <Placeholder
+                      label={`editorial ${i + 1}`}
+                      src={IMAGES.editorial[i]}
+                    />
+                    <div className="meta-row">
+                      <span
+                        className="sans-meta"
+                        style={{ color: "var(--gold)" }}
+                      >
+                        {j.tag}
+                      </span>
+                      <span style={{ color: "rgba(26,5,8,0.4)" }}>·</span>
+                      <span
+                        className="sans-meta"
+                        style={{ color: "rgba(26,5,8,0.55)" }}
+                      >
+                        {j.meta}
+                      </span>
+                    </div>
+                    <h4>{j.title}</h4>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        );
+      }
+
+      function CollectionPage({ products, collections, onProduct, onAdd }) {
+        const [filter, setFilter] = useState("all");
+        const [sort, setSort] = useState("default");
+
+        const shown = useMemo(() => {
+          let arr =
+            filter === "all"
+              ? products.slice()
+              : products.filter((p) => p.family === filter);
+          if (sort === "price-asc") arr.sort((a, b) => a.price - b.price);
+          if (sort === "price-desc") arr.sort((a, b) => b.price - a.price);
+          return arr;
+        }, [filter, sort, products]);
+
+        return (
+          <div className="page" data-screen-label="Bộ sưu tập">
+            <header className="collection-head">
+              <span className="sans-eyebrow" style={{ color: "var(--gold)" }}>
+                — Bộ sưu tập · 2026
+              </span>
+              <h1 className="display">
+                Sáu mùi hương,
+                <br />
+                <em className="serif-italic">mỗi mùi một giờ.</em>
+              </h1>
+              <p>
+                Sáu mùi hương — không phải vì chúng tôi chưa kịp làm thêm,
+                mà vì Henri Voss tin rằng một đời người chỉ có đúng sáu giờ
+                đáng được giữ lại. Bạn đang tìm giờ nào của mình?
+              </p>
+            </header>
+
+            <div className="toolbar">
+              {collections.map((c) => (
+                <button
+                  key={c.id}
+                  className={"chip" + (filter === c.id ? " chip--active" : "")}
+                  onClick={() => setFilter(c.id)}
+                >
+                  {c.label}
+                </button>
+              ))}
+              <div className="toolbar__spacer"></div>
+              <div className="toolbar__sort">
+                <span className="sans-meta" style={{ opacity: 0.6 }}>
+                  Sắp xếp
+                </span>
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  style={{
+                    background: "transparent",
+                    border: "1px solid var(--line)",
+                    padding: "8px 12px",
+                    fontFamily: "var(--ff-sans)",
+                    fontSize: 11,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    color: "var(--wine)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <option value="default">Đề xuất</option>
+                  <option value="price-asc">Giá tăng dần</option>
+                  <option value="price-desc">Giá giảm dần</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid">
+              {shown.map((p, i) => (
+                <ProductCard
+                  key={p.id}
+                  product={p}
+                  index={i}
+                  onOpen={onProduct}
+                  onQuickAdd={onAdd}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      }
+
+      function ProductPage({ product, onRoute, onAdd }) {
+        const [size, setSize] = useState(product.sizes[1].ml);
+        const [qty, setQty] = useState(1);
+        const [thumb, setThumb] = useState(0);
+        const [pyramidLayer, setPyramidLayer] = useState("top");
+
+        const selectedSize = product.sizes.find((s) => s.ml === size);
+
+        return (
+          <div className="page" data-screen-label="Chi tiết sản phẩm">
+            <section className="product">
+              <div className="product__gallery">
+                <div className="product__hero">
+                  <Placeholder
+                    dark
+                    label={`${product.id} · góc ${thumb + 1}`}
+                    src={
+                      thumb === 0
+                        ? IMAGES.products[product.id]
+                        : IMAGES.thumbs[thumb]
+                    }
+                  />
+                </div>
+                <div className="product__thumbs">
+                  {[0, 1, 2, 3].map((i) => (
+                    <button
+                      key={i}
+                      className={
+                        "product__thumb" +
+                        (thumb === i ? " product__thumb--active" : "")
+                      }
+                      onClick={() => setThumb(i)}
+                    >
+                      <Placeholder
+                        dark
+                        label={`thumb ${i + 1}`}
+                        src={
+                          i === 0
+                            ? IMAGES.products[product.id]
+                            : IMAGES.thumbs[i]
+                        }
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="product__info">
+                <div className="product__breadcrumb sans-meta">
+                  <a
+                    onClick={() => onRoute("collection")}
+                    style={{ cursor: "pointer" }}
+                  >
+                    Bộ sưu tập
+                  </a>
+                  <span> · </span>
+                  <span>{product.family_label}</span>
+                </div>
+
+                <span className="product__tag sans-eyebrow">
+                  — {product.tagline}
+                </span>
+                <h1 className="product__name display">
+                  {product.name.split(" ").slice(0, -1).join(" ")}{" "}
+                  <em>{product.name.split(" ").slice(-1)[0]}</em>
+                </h1>
+
+                <p className="product__desc">{product.desc}</p>
+
+                <div className="product__price-row">
+                  <div className="product__price">
+                    {formatVND(selectedSize.price)}
+                    <small style={{ marginLeft: 12 }}>
+                      · {selectedSize.ml} ml
+                    </small>
+                  </div>
+                </div>
+
+                <div className="size-row">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "rgba(26,5,8,0.55)" }}
+                  >
+                    Dung tích
+                  </span>
+                  <div className="size-row__opts">
+                    {product.sizes.map((s) => (
+                      <button
+                        key={s.ml}
+                        className={
+                          "size-opt" +
+                          (s.ml === size ? " size-opt--active" : "")
+                        }
+                        onClick={() => setSize(s.ml)}
+                      >
+                        <strong>{s.ml} ml</strong>
+                        <span>{formatVND(s.price)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div
+                  style={{ display: "flex", flexDirection: "column", gap: 14 }}
+                >
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "rgba(26,5,8,0.55)" }}
+                  >
+                    Số lượng
+                  </span>
+                  <div className="qty">
+                    <button onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                      −
+                    </button>
+                    <span>{qty}</span>
+                    <button onClick={() => setQty((q) => q + 1)}>+</button>
+                  </div>
+                </div>
+
+                <div className="product__actions">
+                  <button
+                    className="btn btn--solid"
+                    onClick={() => onAdd(product, size, qty)}
+                  >
+                    Thêm vào giỏ — {formatVND(selectedSize.price * qty)}
+                  </button>
+                  <button className="btn">Mẫu thử · 2 ml</button>
+                </div>
+
+                <dl className="product__meta-list">
+                  <dt>Nồng độ</dt>
+                  <dd>{product.concentration}</dd>
+                  <dt>Nghệ nhân hương</dt>
+                  <dd>{product.perfumer}</dd>
+                  <dt>Chế tác tại</dt>
+                  <dd>
+                    {product.origin} · {product.year}
+                  </dd>
+                </dl>
+              </div>
+            </section>
+
+            <section className="pyramid">
+              <div className="center-rule">
+                <span className="rule"></span>
+                <h2 className="display">Tháp hương</h2>
+                <p>
+                  Lướt qua từng tầng — mỗi lớp là một khoảng thời gian khác nhau
+                  trên da.
+                </p>
+              </div>
+              <div className="pyramid__layout">
+                <PyramidSVG active={pyramidLayer} />
+                <div className="pyramid__list">
+                  {[
+                    {
+                      id: "top",
+                      layer: "I · Hương đầu",
+                      ...product.pyramid.top,
+                    },
+                    {
+                      id: "heart",
+                      layer: "II · Hương giữa",
+                      ...product.pyramid.heart,
+                    },
+                    {
+                      id: "base",
+                      layer: "III · Hương cuối",
+                      ...product.pyramid.base,
+                    },
+                  ].map((row) => (
+                    <div
+                      key={row.id}
+                      className="pyramid__row"
+                      onMouseEnter={() => setPyramidLayer(row.id)}
+                      style={{ cursor: "default" }}
+                    >
+                      <span className="layer sans-eyebrow">{row.layer}</span>
+                      <div>
+                        <h4>{row.name}</h4>
+                        <p>{row.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="section section--cream">
+              <div className="center-rule">
+                <span className="rule"></span>
+                <h2 className="display">Nghi thức</h2>
+              </div>
+              <div
+                className="featured"
+                style={{ gridTemplateColumns: "repeat(3,1fr)" }}
+              >
+                {[
+                  {
+                    num: "I",
+                    title: "Lên làn da ấm",
+                    body: "Xịt vào các điểm mạch — cổ tay, sau gáy, khuỷu tay. Hơi ấm sẽ làm bung mùi.",
+                  },
+                  {
+                    num: "II",
+                    title: "Ba lần xịt",
+                    body: "Không hơn. Tinh chất làm việc ở khoảng cách gần — trong tầm tay người ta giữ.",
+                  },
+                  {
+                    num: "III",
+                    title: "Để hương lên tiếng",
+                    body: "Hãy chờ mười lăm phút trước khi phán xét. Mùi hương không phải hơi thở đầu của nó.",
+                  },
+                ].map((r) => (
+                  <div
+                    key={r.num}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 16,
+                    }}
+                  >
+                    <span
+                      className="sans-eyebrow"
+                      style={{ color: "var(--gold)" }}
+                    >
+                      {r.num}
+                    </span>
+                    <h3 className="display" style={{ fontSize: 36 }}>
+                      {r.title}
+                    </h3>
+                    <p
+                      style={{ fontStyle: "italic", color: "rgba(26,5,8,0.7)" }}
+                    >
+                      {r.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        );
+      }
+
+      function StoryPage({ timeline, onRoute }) {
+        return (
+          <div className="page" data-screen-label="Câu chuyện">
+            <section className="story-hero">
+              <div className="story-hero__copy">
+                <span className="sans-eyebrow" style={{ color: "var(--gold)" }}>
+                  — Lịch sử nhà hương
+                </span>
+                <h1 className="story-hero__title display">
+                  Một trăm năm
+                  <br />
+                  của một sự <em>kiên trì</em>
+                  <br />
+                  dịu dàng.
+                </h1>
+                <p className="story-hero__lede">
+                  Henri Voss mở xưởng đầu tiên năm 1921, trong một căn phòng
+                  nhỏ nhìn ra thung lũng hoa lài Grasse. Từ đó đến nay, nhà
+                  hương không đổi địa chỉ, không đổi cách pha — và cũng không
+                  đổi câu hỏi ông đặt ra khi bắt đầu: giờ nào trong ngày
+                  bạn muốn giữ lại?
+                </p>
+                <button
+                  className="btn btn--ghost-cream"
+                  onClick={() => onRoute("collection")}
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  Xem các mùi hương <IconArrow />
+                </button>
+              </div>
+              <div className="story-hero__visual">
+                <Placeholder
+                  dark
+                  label="chân dung · Estella Beaumont, 1932"
+                  src={IMAGES.portrait}
+                />
+              </div>
+            </section>
+
+            <section className="timeline">
+              <div className="center-rule">
+                <span className="rule"></span>
+                <h2 className="display">Bốn chương</h2>
+                <p>Những khoảnh khắc đã định hình một trăm năm của Estella.</p>
+              </div>
+              <div className="timeline__list">
+                {timeline.map((t, i) => (
+                  <div key={i} className="timeline__row">
+                    <span className="timeline__year">{t.year}</span>
+                    <h3 className="timeline__title">{t.title}</h3>
+                    <p className="timeline__body">{t.body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="quote-band">
+              <blockquote>
+                <em>
+                  « Một mùi hương không nhìn thấy.
+                  <br />
+                  Phải đến gần. »
+                </em>
+              </blockquote>
+              <cite className="sans-meta" style={{ color: "var(--gold)" }}>
+                — Henri Voss, 1938
+              </cite>
+            </section>
+
+            <section className="section section--cream-warm">
+              <div className="story-strip">
+                <div className="story-strip__copy">
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    — Xưởng
+                  </span>
+                  <h2 className="display">
+                    Tại Grasse,
+                    <br />
+                    <em className="serif-italic">từ ngày đầu tiên.</em>
+                  </h2>
+                  <p>
+                    Mỗi chai hương được pha, vào chai và dán nhãn ngay tại xưởng
+                    trên phố Reine. Không nhượng quyền, không ngoại lệ — mỗi mùi
+                    hương đều mang tên người tạo ra nó. Chúng tôi không làm theo
+                    sản lượng. Chúng tôi làm theo sự chờ đợi.
+                  </p>
+                  <button className="link">
+                    Đặt hẹn thăm xưởng tại Grasse <IconArrow />
+                  </button>
+                </div>
+                <div className="story-strip__visual">
+                  <Placeholder
+                    label="xưởng · chai cồn pha trên kệ"
+                    src={IMAGES.workshopShelves}
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+        );
+      }
+
+      function CartPage({ cart, products, onQty, onRemove, onRoute }) {
+        const items = cart
+          .map((line) => {
+            const product = products.find((p) => p.id === line.productId);
+            const size = product?.sizes.find((s) => s.ml === line.size);
+            return { ...line, product, size };
+          })
+          .filter((x) => x.product && x.size);
+
+        const subtotal = items.reduce(
+          (acc, it) => acc + it.size.price * it.qty,
+          0,
+        );
+        const shipping = subtotal > 0 ? (subtotal >= 200 ? 0 : 18) : 0;
+        const total = subtotal + shipping;
+
+        if (items.length === 0) {
+          return (
+            <div className="page" data-screen-label="Giỏ hàng (trống)">
+              <div className="cart">
+                <div className="cart-empty">
+                  <span className="rule"></span>
+                  <span
+                    className="sans-eyebrow"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    — Giỏ hàng
+                  </span>
+                  <h2 className="display">Giỏ của bạn còn trống.</h2>
+                  <p>
+                    Chưa có chai nào chờ bạn. Sáu mùi hương đang ở đó — mỗi mùi
+                    là một giờ bạn chưa từng sống.
+                  </p>
+                  <button
+                    className="btn btn--solid"
+                    onClick={() => onRoute("collection")}
+                    style={{ marginTop: 8 }}
+                  >
+                    Khám phá bộ sưu tập <IconArrow />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <div className="page" data-screen-label="Giỏ hàng">
+            <div className="cart">
+              <div>
+                <h1 className="display">
+                  <small>— Giỏ của bạn</small>
+                  {items.reduce((a, i) => a + i.qty, 0)} chai hương
+                  <br />
+                  <em
+                    className="serif-italic"
+                    style={{ color: "var(--wine-soft)" }}
+                  >
+                    đang đợi.
+                  </em>
+                </h1>
+
+                {items.map((it) => (
+                  <div
+                    key={it.productId + "-" + it.size.ml}
+                    className="cart-row"
+                  >
+                    <div className="cart-row__media">
+                      <Placeholder
+                        dark
+                        label={it.product.id}
+                        src={IMAGES.products[it.product.id]}
+                      />
+                    </div>
+                    <div className="cart-row__info">
+                      <h4>{it.product.name}</h4>
+                      <span
+                        className="sans-meta"
+                        style={{ color: "var(--gold)" }}
+                      >
+                        {it.product.family_label}
+                      </span>
+                      <span className="meta">{it.product.notes_short}</span>
+                      <div className="controls">
+                        <div className="qty">
+                          <button
+                            onClick={() =>
+                              onQty(
+                                it.productId,
+                                it.size.ml,
+                                Math.max(1, it.qty - 1),
+                              )
+                            }
+                          >
+                            −
+                          </button>
+                          <span>{it.qty}</span>
+                          <button
+                            onClick={() =>
+                              onQty(it.productId, it.size.ml, it.qty + 1)
+                            }
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span
+                          className="sans-meta"
+                          style={{ color: "rgba(26,5,8,0.6)" }}
+                        >
+                          {it.size.ml} ml
+                        </span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="cart-row__price">
+                        {formatVND(it.size.price * it.qty)}
+                      </div>
+                      <button
+                        className="cart-row__remove"
+                        onClick={() => onRemove(it.productId, it.size.ml)}
+                      >
+                        Xoá
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <aside className="summary">
+                <h3>Đơn hàng của bạn</h3>
+                <div className="summary__row">
+                  <span style={{ fontStyle: "italic" }}>Tạm tính</span>
+                  <span>{formatVND(subtotal)}</span>
+                </div>
+                <div className="summary__row">
+                  <span style={{ fontStyle: "italic" }}>Vận chuyển</span>
+                  <span>
+                    {shipping === 0 ? "Miễn phí" : formatVND(shipping)}
+                  </span>
+                </div>
+                {shipping > 0 ? (
+                  <p
+                    style={{
+                      fontSize: 13,
+                      fontStyle: "italic",
+                      color: "rgba(26,5,8,0.6)",
+                    }}
+                  >
+                    Còn {formatVND(200 - subtotal)} nữa để được miễn phí vận
+                    chuyển.
+                  </p>
+                ) : null}
+                <div className="summary__row summary__row--total">
+                  <span>Tổng cộng</span>
+                  <span>{formatVND(total)}</span>
+                </div>
+
+                <button
+                  className="btn btn--solid btn--block"
+                  style={{ marginTop: 18 }}
+                >
+                  Hoàn tất đặt hàng <IconArrow />
+                </button>
+                <button
+                  className="link"
+                  onClick={() => onRoute("collection")}
+                  style={{ alignSelf: "center", marginTop: 8 }}
+                >
+                  Tiếp tục chọn hương
+                </button>
+
+                <div className="summary__perks">
+                  <span className="summary__perk">
+                    <IconBox /> Hộp gỗ tuyết tùng kèm theo khi đơn đạt{" "}
+                    {formatVND(200)}
+                  </span>
+                  <span className="summary__perk">
+                    <IconRibbon /> Khắc tên nghệ nhân theo yêu cầu
+                  </span>
+                  <span className="summary__perk">
+                    <IconLeaf /> Đổi trả trong vòng 30 ngày
+                  </span>
+                </div>
+              </aside>
+            </div>
+          </div>
+        );
+      }
+
+      function App() {
+        const data = window.ESTELLA_DATA;
+        const [route, setRoute] = useState("home");
+        const [productId, setProductId] = useState(null);
+        const [cart, setCart] = useState([]);
+        const [toast, setToast] = useState(null);
+
+        useEffect(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }, [route, productId]);
+
+        useEffect(() => {
+          if (!toast) return;
+          const t = setTimeout(() => setToast(null), 2400);
+          return () => clearTimeout(t);
+        }, [toast]);
+
+        const goRoute = (r) => {
+          setRoute(r);
+        };
+        const openProduct = (id) => {
+          setProductId(id);
+          setRoute("product");
+        };
+
+        const addToCart = (product, size, qty) => {
+          const ml = size || product.sizes[1].ml;
+          const q = qty || 1;
+          setCart((prev) => {
+            const idx = prev.findIndex(
+              (l) => l.productId === product.id && l.size === ml,
+            );
+            if (idx >= 0) {
+              const next = prev.slice();
+              next[idx] = { ...next[idx], qty: next[idx].qty + q };
+              return next;
+            }
+            return [...prev, { productId: product.id, size: ml, qty: q }];
+          });
+          setToast(`${product.name} · đã thêm vào giỏ`);
+        };
+
+        const setQty = (productId, ml, qty) => {
+          setCart((prev) =>
+            prev.map((l) =>
+              l.productId === productId && l.size === ml ? { ...l, qty } : l,
+            ),
+          );
+        };
+        const removeLine = (productId, ml) => {
+          setCart((prev) =>
+            prev.filter((l) => !(l.productId === productId && l.size === ml)),
+          );
+        };
+
+        const cartCount = cart.reduce((a, l) => a + l.qty, 0);
+        const product = productId
+          ? data.products.find((p) => p.id === productId)
+          : null;
+
+        return (
+          <div className="app">
+            <Nav
+              route={route}
+              onRoute={goRoute}
+              cartCount={cartCount}
+              dark={false}
+            />
+
+            <div key={route + (productId || "")}>
+              {route === "home" && (
+                <HomePage
+                  onRoute={goRoute}
+                  onProduct={openProduct}
+                  onAdd={addToCart}
+                  products={data.products}
+                />
+              )}
+              {route === "collection" && (
+                <CollectionPage
+                  products={data.products}
+                  collections={data.collections}
+                  onProduct={openProduct}
+                  onAdd={addToCart}
+                />
+              )}
+              {route === "product" && product && (
+                <ProductPage
+                  product={product}
+                  onRoute={goRoute}
+                  onAdd={addToCart}
+                />
+              )}
+              {route === "story" && (
+                <StoryPage timeline={data.story_timeline} onRoute={goRoute} />
+              )}
+              {route === "cart" && (
+                <CartPage
+                  cart={cart}
+                  products={data.products}
+                  onQty={setQty}
+                  onRemove={removeLine}
+                  onRoute={goRoute}
+                />
+              )}
+            </div>
+
+            <Footer onRoute={goRoute} />
+
+            {toast ? (
+              <div
+                role="status"
+                style={{
+                  position: "fixed",
+                  bottom: 24,
+                  right: 24,
+                  background: "var(--wine-deep)",
+                  color: "var(--cream)",
+                  padding: "16px 22px",
+                  fontFamily: "var(--ff-sans)",
+                  fontSize: 12,
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                  border: "1px solid var(--gold)",
+                  zIndex: 100,
+                  animation: "fadeIn 240ms ease-out",
+                }}
+              >
+                ✓ {toast}
+              </div>
+            ) : null}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
